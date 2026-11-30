@@ -9,6 +9,10 @@
 - Added support for Python 3.15
 - Improved `CanvasException` handling to explicitly include status code and response. (Thanks, [@lucasmcclean](https://github.com/lucasmcclean))
 
+### Bugfixes
+
+- Updated minimum `black` version to avoid CVE-2026-114134
+
 ## [3.6.0] - 2026-04-16
 
 ### General
