@@ -181,6 +181,8 @@ class TestRequester(unittest.TestCase):
             exc.exception.message,
             "Rate Limit Exceeded. X-Rate-Limit-Remaining: 3.14159265359",
         )
+        self.assertEqual(exc.exception.status_code, 429)
+        self.assertEqual(exc.exception.response.status_code, 429)
 
     def test_request_429_RateLimitExeeded_no_remaining_header(self, m):
         register_uris({"requests": ["429_rate_limit_no_remaining_header"]}, m)
@@ -202,8 +204,11 @@ class TestRequester(unittest.TestCase):
     def test_request_generic(self, m):
         register_uris({"requests": ["502", "503", "absurd"]}, m)
 
-        with self.assertRaises(CanvasException):
+        with self.assertRaises(CanvasException) as exc:
             self.requester.request("GET", "502")
+        self.assertEqual(exc.exception.status_code, 502)
+        self.assertEqual(exc.exception.response.status_code, 502)
+        self.assertEqual(str(exc.exception), "Encountered an error: status code 502")
 
         with self.assertRaises(CanvasException):
             self.requester.request("GET", "503")
