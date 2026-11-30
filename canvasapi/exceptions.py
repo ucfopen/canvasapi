@@ -3,7 +3,10 @@ class CanvasException(Exception):  # pragma: no cover
     Base class for all errors returned by the Canvas API.
     """
 
-    def __init__(self, message):
+    def __init__(self, message, status_code=None, response=None):
+        self.status_code = status_code
+        self.response = response
+
         if isinstance(message, dict):
             self.error_report_id = message.get("error_report_id", None)
 

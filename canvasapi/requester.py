@@ -260,30 +260,36 @@ class Requester(object):
 
         # Raise for status codes
         if response.status_code == 400:
-            raise BadRequest(response.text)
+            raise BadRequest(response.text, response.status_code, response)
         elif response.status_code == 401:
             if "WWW-Authenticate" in response.headers:
-                raise InvalidAccessToken(response.json())
+                raise InvalidAccessToken(
+                    response.json(), response.status_code, response
+                )
             else:
-                raise Unauthorized(response.json())
+                raise Unauthorized(response.json(), response.status_code, response)
         elif response.status_code == 403:
-            raise Forbidden(response.text)
+            raise Forbidden(response.text, response.status_code, response)
         elif response.status_code == 404:
-            raise ResourceDoesNotExist("Not Found")
+            raise ResourceDoesNotExist("Not Found", response.status_code, response)
         elif response.status_code == 409:
-            raise Conflict(response.text)
+            raise Conflict(response.text, response.status_code, response)
         elif response.status_code == 422:
-            raise UnprocessableEntity(response.text)
+            raise UnprocessableEntity(response.text, response.status_code, response)
         elif response.status_code == 429:
             raise RateLimitExceeded(
                 "Rate Limit Exceeded. X-Rate-Limit-Remaining: {}".format(
                     response.headers.get("X-Rate-Limit-Remaining", "Unknown")
-                )
+                ),
+                response.status_code,
+                response,
             )
         elif response.status_code > 400:
             # generic catch-all for error codes
             raise CanvasException(
-                "Encountered an error: status code {}".format(response.status_code)
+                "Encountered an error: status code {}".format(response.status_code),
+                response.status_code,
+                response,
             )
 
         return response
