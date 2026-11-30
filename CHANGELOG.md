@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+## [3.7.0] - 2026-11-30
+
+### General
+
+- Added support for Python 3.15
+- Improved `CanvasException` handling to explicitly include status code and response. (Thanks, [@lucasmcclean](https://github.com/lucasmcclean))
+
 ## [3.6.0] - 2026-04-16
 
 ### General
@@ -684,7 +691,8 @@ Huge thanks to [@liblit](https://github.com/liblit) for lots of issues, suggesti
 - Fixed some incorrectly defined parameters
 - Fixed an issue where tests would fail due to an improperly configured requires block
 
-[Unreleased]: https://github.com/ucfopen/canvasapi/compare/v3.6.0...develop
+[Unreleased]: https://github.com/ucfopen/canvasapi/compare/v3.7.0...develop
+[3.7.0]: https://github.com/ucfopen/canvasapi/compare/v3.6.0...v3.7.0
 [3.6.0]: https://github.com/ucfopen/canvasapi/compare/v3.5.0...v3.6.0
 [3.5.0]: https://github.com/ucfopen/canvasapi/compare/v3.4.0...v3.5.0
 [3.4.0]: https://github.com/ucfopen/canvasapi/compare/v3.3.0...v3.4.0
