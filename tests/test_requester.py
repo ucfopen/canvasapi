@@ -82,6 +82,20 @@ class TestRequester(unittest.TestCase):
         response = self.requester.request("POST", "test", date=date)
         self.assertEqual(response.status_code, 200)
 
+    def test_request_post_json(self, m):
+        data = {"key": {"nested_key": [{"val": 1}]}}
+
+        def custom_matcher(request):
+            if request.query == "arg=value" and request.json() == data:
+                resp = requests.Response()
+                resp.status_code = 200
+                return resp
+
+        m.add_matcher(custom_matcher)
+
+        response = self.requester.request("POST", "test", json=data, arg="value")
+        self.assertEqual(response.status_code, 200)
+
     def test_request_delete(self, m):
         register_uris({"requests": ["delete"]}, m)
 
