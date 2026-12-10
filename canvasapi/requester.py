@@ -91,7 +91,7 @@ class Requester(object):
         :param data: The data to send with this request.
         :type data: dict
         :param json: JSON-encoded data to send in the body of the request.
-        :type json: dict
+        :type json: dict or list of dict
         """
         if json:
             return self._session.post(url, headers=headers, params=data, json=json)
@@ -132,7 +132,7 @@ class Requester(object):
         use_auth=True,
         _url=None,
         _kwargs=None,
-        json=False,
+        json=None,
         **kwargs,
     ):
         """
@@ -161,10 +161,10 @@ class Requester(object):
         :param _kwargs: A list of 2-tuples representing processed
             keyword arguments to be sent to Canvas as params or data.
         :type _kwargs: `list`
-        :param json: Whether or not to treat the data as json instead of form data.
-            currently only the POST request of GraphQL is using this parameter.
+        :param json: Optional JSON-encoded data to be sent as the body
+            of the request. Currently only POST requests use this parameter.
             For all other methods it's just passed and ignored.
-        :type json: `bool`
+        :type json: dict or list of dict
         :rtype: :class:`requests.Response`
         """
         from canvasapi import __version__
