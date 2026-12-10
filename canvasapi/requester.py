@@ -132,7 +132,7 @@ class Requester(object):
         use_auth=True,
         _url=None,
         _kwargs=None,
-        json=False,
+        json=None,
         **kwargs,
     ):
         """
