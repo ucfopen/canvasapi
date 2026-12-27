@@ -474,20 +474,53 @@
 	"query_audit_by_account": {
 		"method": "GET",
 		"endpoint": "audit/course/accounts/1",
-		"data": [
-			{
-				"id": 1,
-				"name": "UCF",
-				"start_at": "2022-11-18T05:00:00-06:00",
-				"conclude_at": "2022-11-18T15:00:00-06:00"
-			},
-			{
-				"id": 2,
-				"name": "FSU",
-				"start_at": "2022-11-18T05:00:00-06:00",
-				"conclude_at": "2022-11-18T15:00:00-06:00"
+		"data": {
+			"links": {},
+			"events": [
+				{
+					"id": "event-1",
+					"created_at": "2022-11-18T05:00:00Z",
+					"event_type": "updated",
+					"event_source": "manual",
+					"event_data": {},
+					"links": {
+						"course": "1"
+					}
+				},
+				{
+					"id": "event-2",
+					"created_at": "2022-11-17T05:00:00Z",
+					"event_type": "created",
+					"event_source": "manual",
+					"event_data": {},
+					"links": {
+						"course": "2"
+					}
+				}
+			],
+			"linked": {
+				"courses": [
+					{
+						"id": 1
+					}
+				]
 			}
-		]
+		}
+	},
+	"query_audit_by_account_empty": {
+		"method": "GET",
+		"endpoint": "audit/course/accounts/1",
+		"data": {
+			"links": {},
+			"events": [],
+			"linked": {
+				"courses": [
+					{
+						"id": 1
+					}
+				]
+			}
+		}
 	},
 	"multiple": {
 		"method": "GET",

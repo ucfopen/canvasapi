@@ -15,7 +15,6 @@ class TestCourseEvent(unittest.TestCase):
         with requests_mock.Mocker() as m:
             requires = {
                 "account": ["get_by_id", "query_audit_by_account"],
-                "course": ["query_audit_by_course"],
             }
             register_uris(requires, m)
 
@@ -27,4 +26,4 @@ class TestCourseEvent(unittest.TestCase):
     # __str__()
     def test__str__(self, m):
         string = str(self.query_audit_by_account)
-        self.assertIsInstance(string, str)
+        self.assertEqual(string, "2022-11-18T05:00:00Z updated (event-1)")

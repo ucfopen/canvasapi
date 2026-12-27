@@ -2551,6 +2551,7 @@ class Course(CanvasObject):
             self._requester,
             "GET",
             "audit/course/courses/{}".format(self.id),
+            _root="events",
             _kwargs=combine_kwargs(**kwargs),
         )
 

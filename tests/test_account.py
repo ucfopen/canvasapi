@@ -367,22 +367,18 @@ class TestAccount(unittest.TestCase):
     def test_query_audit_by_account(self, m):
         register_uris({"account": ["query_audit_by_account"]}, m)
 
-        # Get paginated list and convert to list
-        query = self.account.query_audit_by_account()
-        query_list = list(query)
+        events = list(self.account.query_audit_by_account())
 
-        # Check that list contains objects of type CourseEvent
-        self.assertEqual(len(query_list), 2)
-        self.assertIsInstance(query_list[0], CourseEvent)
-        self.assertIsInstance(query_list[1], CourseEvent)
+        self.assertEqual([event.id for event in events], ["event-1", "event-2"])
+        self.assertIsInstance(events[0], CourseEvent)
+        self.assertIsInstance(events[1], CourseEvent)
+        self.assertEqual(events[0].links["course"], "1")
+        self.assertEqual(events[1].links["course"], "2")
 
-        # Verify contents of first object
-        self.assertEqual(query_list[0].id, 1)
-        self.assertEqual(query_list[0].name, "UCF")
+    def test_query_audit_by_account_empty(self, m):
+        register_uris({"account": ["query_audit_by_account_empty"]}, m)
 
-        # Verify contents of second object
-        self.assertEqual(query_list[1].id, 2)
-        self.assertEqual(query_list[1].name, "FSU")
+        self.assertEqual(list(self.account.query_audit_by_account()), [])
 
     # get_subaccounts()
     def test_get_subaccounts(self, m):
