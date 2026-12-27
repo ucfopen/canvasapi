@@ -1714,20 +1714,57 @@
 	"query_audit_by_course": {
 		"method": "GET",
 		"endpoint": "audit/course/courses/1",
-		"data": [
-			{
-				"id": 1,
-				"name": "FIU",
-				"start_at": "2022-11-18T05:00:00-06:00",
-				"conclude_at": "2022-11-18T15:00:00-06:00"
-			},
-			{
-				"id": 2,
-				"name": "UNF",
-				"start_at": "2022-11-18T05:00:00-06:00",
-				"conclude_at": "2022-11-18T15:00:00-06:00"
+		"data": {
+			"links": {},
+			"events": [
+				{
+					"id": "event-1",
+					"created_at": "2022-11-18T05:00:00Z",
+					"event_type": "updated",
+					"event_source": "manual",
+					"event_data": {},
+					"links": {
+						"course": "1"
+					}
+				}
+			],
+			"linked": {
+				"courses": [
+					{
+						"id": 1
+					}
+				]
 			}
-		]
+		},
+		"headers": {
+			"Link": "<https://example.com/api/v1/audit/course/courses/1?page=2>; rel=\"next\""
+		}
+	},
+	"query_audit_by_course_page_2": {
+		"method": "GET",
+		"endpoint": "audit/course/courses/1?page=2",
+		"data": {
+			"links": {},
+			"events": [
+				{
+					"id": "event-2",
+					"created_at": "2022-11-17T05:00:00Z",
+					"event_type": "created",
+					"event_source": "manual",
+					"event_data": {},
+					"links": {
+						"course": "1"
+					}
+				}
+			],
+			"linked": {
+				"courses": [
+					{
+						"id": 1
+					}
+				]
+			}
+		}
 	},
 	"list_tabs": {
 		"method": "GET",

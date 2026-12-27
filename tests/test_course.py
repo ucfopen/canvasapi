@@ -836,24 +836,16 @@ class TestCourse(unittest.TestCase):
 
     # get query by course
     def test_query_audit_by_course(self, m):
-        register_uris({"course": ["query_audit_by_course"]}, m)
+        required = {"course": ["query_audit_by_course", "query_audit_by_course_page_2"]}
+        register_uris(required, m)
 
-        # Get paginated list and convert to list
-        query = self.course.query_audit_by_course()
-        query_list = list(query)
+        events = list(self.course.query_audit_by_course())
 
-        # Check that list contains objects of type CourseEvent
-        self.assertEqual(len(query_list), 2)
-        self.assertIsInstance(query_list[0], CourseEvent)
-        self.assertIsInstance(query_list[1], CourseEvent)
-
-        # Verify contents of first object
-        self.assertEqual(query_list[0].id, 1)
-        self.assertEqual(query_list[0].name, "FIU")
-
-        # Verify contents of second object
-        self.assertEqual(query_list[1].id, 2)
-        self.assertEqual(query_list[1].name, "UNF")
+        self.assertEqual([event.id for event in events], ["event-1", "event-2"])
+        self.assertIsInstance(events[0], CourseEvent)
+        self.assertIsInstance(events[1], CourseEvent)
+        self.assertEqual(events[0].event_type, "updated")
+        self.assertEqual(events[1].event_type, "created")
 
     # get_file()
     def test_get_file(self, m):

@@ -1702,6 +1702,7 @@ class Account(CanvasObject):
             self._requester,
             "GET",
             "audit/course/accounts/{}".format(self.id),
+            _root="events",
             _kwargs=combine_kwargs(**kwargs),
         )
 
