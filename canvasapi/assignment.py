@@ -253,21 +253,38 @@ class Assignment(CanvasObject):
 
         return Submission(self._requester, response_json)
 
-    def get_submissions(self, **kwargs):
+    def get_submissions(self, section_id=None, **kwargs):
         """
         Get all existing submissions for this assignment.
 
-        :calls: `GET /api/v1/courses/:course_id/assignments/:assignment_id/submissions  \
+        :calls: `GET /api/v1/courses/:course_id/assignments/:assignment_id/submissions \
         <https://canvas.instructure.com/doc/api/submissions.html#method.submissions_api.index>`_
+        :calls: `GET /api/v1/sections/:section_id/assignments/:assignment_id/submissions \
+        <https://canvas.instructure.com/doc/api/submissions.html#method.submissions_api.index>`_
+
+        :param section_id: The object or ID of the section to filter submissions by.
+        :type section_id: :class:`canvasapi.section.Section` or int
 
         :rtype: :class:`canvasapi.paginated_list.PaginatedList` of
             :class:`canvasapi.submission.Submission`
         """
+        if section_id is not None:
+            from canvasapi.section import Section
+
+            section_id = obj_or_id(section_id, "section_id", (Section,))
+            endpoint = "sections/{}/assignments/{}/submissions".format(
+                section_id, self.id
+            )
+        else:
+            endpoint = "courses/{}/assignments/{}/submissions".format(
+                self.course_id, self.id
+            )
+
         return PaginatedList(
             Submission,
             self._requester,
             "GET",
-            "courses/{}/assignments/{}/submissions".format(self.course_id, self.id),
+            endpoint,
             {"course_id": self.course_id},
             _kwargs=combine_kwargs(**kwargs),
         )
