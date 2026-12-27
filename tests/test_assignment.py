@@ -171,6 +171,36 @@ class TestAssignment(unittest.TestCase):
         self.assertEqual(len(submission_list_by_id), 2)
         self.assertIsInstance(submission_list_by_id[0], Submission)
 
+    def test_get_submissions_by_section_id(self, m):
+        register_uris({"submission": ["list_submissions_section"]}, m)
+
+        submissions = self.assignment.get_submissions(section_id=1, include=["user"])
+        submission_list = [submission for submission in submissions]
+
+        self.assertEqual(len(submission_list), 1)
+        self.assertIsInstance(submission_list[0], Submission)
+        self.assertEqual(submission_list[0].course_id, 1)
+        self.assertNotIn("section_id", m.last_request.qs)
+        self.assertEqual(m.last_request.qs.get("include[]"), ["user"])
+
+    def test_get_submissions_by_section_obj(self, m):
+        register_uris(
+            {"section": ["get_by_id"], "submission": ["list_submissions_section"]}, m
+        )
+
+        section = self.canvas.get_section(1)
+        submissions = self.assignment.get_submissions(section_id=section)
+        submission_list = [submission for submission in submissions]
+
+        self.assertEqual(len(submission_list), 1)
+        self.assertIsInstance(submission_list[0], Submission)
+        self.assertEqual(submission_list[0].course_id, 1)
+        self.assertNotIn("section_id", m.last_request.qs)
+
+    def test_get_submissions_section_id_invalid(self, m):
+        with self.assertRaises(TypeError):
+            self.assignment.get_submissions(section_id="invalid")
+
     # set_extensions()
     def test_set_extensions(self, m):
         register_uris({"assignment": ["set_extensions"]}, m)
