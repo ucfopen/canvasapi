@@ -1868,6 +1868,29 @@ class TestCourse(unittest.TestCase):
         self.assertEqual(rubric_association.id, 4)
         self.assertEqual(rubric_association.association_type, "Course")
 
+    def test_create_rubric_association_nested_response(self, m):
+        m.register_uri(
+            "POST",
+            settings.BASE_URL + "/api/v1/courses/1/rubric_associations",
+            json={
+                "rubric_association": {
+                    "id": 1617,
+                    "rubric_id": 1,
+                    "association_id": 10,
+                    "association_type": "Assignment",
+                }
+            },
+            status_code=200,
+        )
+
+        rubric_association = self.course.create_rubric_association()
+
+        self.assertIsInstance(rubric_association, RubricAssociation)
+        self.assertEqual(rubric_association.id, 1617)
+        self.assertEqual(rubric_association.association_type, "Assignment")
+        self.assertEqual(rubric_association.course_id, 1)
+        self.assertEqual(str(rubric_association), "1617, Assignment")
+
     # set_usage_rights()
     def test_set_usage_rights(self, m):
         register_uris({"course": ["set_usage_rights"]}, m)

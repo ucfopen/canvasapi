@@ -77,7 +77,10 @@ class RubricAssessment(CanvasObject):
 
 class RubricAssociation(CanvasObject):
     def __str__(self):
-        return "{}, {}".format(self.id, self.association_type)
+        return "{}, {}".format(
+            getattr(self, "id", None),
+            getattr(self, "association_type", None),
+        )
 
     def create_rubric_assessment(self, **kwargs):
         """

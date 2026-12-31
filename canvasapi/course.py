@@ -632,6 +632,8 @@ class Course(CanvasObject):
         )
 
         quiz_json = response.json()
+        if isinstance(quiz_json.get("rubric_association"), dict):
+            quiz_json = quiz_json["rubric_association"]
         quiz_json.update({"course_id": self.id})
 
         return RubricAssociation(self._requester, quiz_json)
