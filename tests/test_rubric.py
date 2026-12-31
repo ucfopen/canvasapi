@@ -131,6 +131,10 @@ class TestRubricAssociation(unittest.TestCase):
         string = str(self.rubric["rubric_association"])
         self.assertIsInstance(string, str)
 
+    def test__str___missing_attributes(self, m):
+        rubric_association = RubricAssociation(self.course._requester, {})
+        self.assertEqual(str(rubric_association), "None, None")
+
     # update
     def test_update(self, m):
         register_uris({"rubric": ["update_rubric_association"]}, m)
